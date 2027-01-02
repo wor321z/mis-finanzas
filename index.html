@@ -1,11 +1,19 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis finanzas</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#146c5a">
-<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{font:16px system-ui,sans-serif;max-width:600px;margin:auto;padding:12px}
-section{border:1px solid #8886;border-radius:12px;padding:12px;margin-bottom:12px}h2{font-size:16px;margin:0 0 8px}
-.f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #8884}
-input,select,button{font:inherit;padding:8px;min-width:0}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r{color:#d33}b{font-size:28px}input.n{width:100px}body{padding-bottom:90px}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:Canvas;border-top:1px solid #8886;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;font-size:12px;padding:15px 0;border:0;background:none;color:inherit}nav .on{color:#2aa78a;font-weight:700;box-shadow:inset 0 3px #2aa78a}
-input[type=file]{max-width:100%}.h{font-weight:700;text-transform:uppercase;font-size:13px;color:#2aa78a}.bar{height:8px;background:#8883;border-radius:4px}.bar i{display:block;height:8px;background:#2aa78a;border-radius:4px}</style></head><body>
+<style>:root{color-scheme:light dark;--bg:#f2f5f4;--card:#fff;--t:#16211e;--l:#dde4e2;--a:#14795f;--soft:#e6f2ee;--r:#c0362c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1413;--card:#19211f;--t:#e6edeb;--l:#2c3734;--a:#4cc9a6;--soft:#22322d;--r:#ff8a80}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{font:16px system-ui,sans-serif;max-width:600px;margin:auto;padding:12px 12px 96px;background:var(--bg);color:var(--t)}
+section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}h2{font-size:17px;margin:0 0 8px}
+.f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--l)}.f>span:last-child{display:flex;gap:6px;align-items:center;flex-shrink:0}
+input,select{font:inherit;padding:10px;min-width:0;border:1px solid var(--l);border-radius:10px;background:var(--card);color:var(--t)}input.n{width:100px}#ns{width:140px}
+button{font:inherit;font-weight:600;padding:9px 13px;border:0;border-radius:10px;background:var(--soft);color:var(--a)}#add,#eg,#da{background:var(--a);color:var(--card)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r{color:var(--r)}.in{color:var(--a)}b{font-size:34px}
+section:first-of-type{background:linear-gradient(135deg,#0f5c49,#1f9478);color:#fff}section:first-of-type input{background:#fff;color:#16211e}section:first-of-type button{background:#fff;color:#0f5c49}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--t);width:min(92vw,420px);padding:16px}dialog::backdrop{background:#0009}.acc{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#eb{margin-right:auto;color:var(--r)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:400;padding:8px 0;border-radius:0;background:none;color:var(--t)}nav button span{font-size:19px}
+nav .on{color:var(--a);font-weight:700;box-shadow:inset 0 3px var(--a)}.h{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:var(--a)}
+.bar{height:9px;background:var(--l);border-radius:5px}.bar i{display:block;height:9px;background:var(--a);border-radius:5px}input[type=file]{max-width:100%}input[type=checkbox]{width:22px;height:22px;accent-color:var(--a)}</style></head><body>
 <section data-t="i"><small>Saldo (cuenta + efectivo)</small><br><b id="s"></b><div id="res"></div><p><input id="ns" class="n" type="number" placeholder="Saldo real"> <button id="fix">Corregir saldo</button></p></section>
 <section data-t="i"><h2>Alertas</h2><div id="al"></div></section><section data-t="p"><h2>Plan por fecha de cobro</h2><small>Comida y demás apartados del mes van repartidos por días.</small><div id="pl"></div></section><section data-t="p"><h2>Pendientes</h2><div id="p"></div></section>
 <section data-t="i"><h2>Anotar</h2><div class="g"><select id="tipo"><option>Gasto</option><option>Ingreso</option></select><select id="cat"></select>
@@ -13,7 +21,8 @@ input[type=file]{max-width:100%}.h{font-weight:700;text-transform:uppercase;font
 <section data-t="b"><h2>Presupuesto del mes (✓ = apartar)</h2><div id="pr"></div></section>
 <section data-t="d"><h2>Deudas</h2><div id="d"></div><div class="g"><input id="dn" placeholder="Nombre"><input id="ds" type="number" placeholder="Saldo"><input id="dt" type="number" placeholder="Tasa anual %"><button id="da">Agregar deuda</button></div></section>
 <section data-t="r"><div id="rs"></div></section><section data-t="r"><h2>Respaldo</h2><button id="ex">Descargar respaldo</button><p>Cargar datos o respaldo: <input id="im" type="file" accept=".json,application/json"></p></section>
-<nav><button data-v="i">Inicio</button><button data-v="p">Plan</button><button data-v="b">Presupuesto</button><button data-v="d">Deudas</button><button data-v="r">Resumen</button></nav>
+<dialog id="dlg"><h2>Editar</h2><div class="g"><input id="ef" type="date"><input id="em" type="number" inputmode="decimal"><input id="ed" placeholder="Descripción"><select id="et"><option>Gasto</option><option>Ingreso</option></select><select id="ec"></select><select id="eu"></select></div><p id="emsg" class="r"></p><div class="acc"><button id="eb">Borrar</button><button id="ex2">Cancelar</button><button id="eg">Guardar</button></div></dialog>
+<nav><button data-v="i"><span>🏠</span>Inicio</button><button data-v="p"><span>🗓️</span>Plan</button><button data-v="b"><span>💰</span>Presupuesto</button><button data-v="d"><span>💳</span>Deudas</button><button data-v="r"><span>📊</span>Resumen</button></nav>
 <script>
 const K='misfin2',$=i=>document.getElementById(i);
 let D={s:0,p:['Renta','Internet casa','Plan celular','Cuotas de deudas','Comida','Transporte','Salud y cuidado','Antojos','Ocio','Fondo de emergencia','Otros'].map(c=>[c,0,['Comida','Transporte','Salud y cuidado'].includes(c)?1:0]),d:[],m:[]};
@@ -28,16 +37,22 @@ function opts(id,list,first){const v=$(id).value;$(id).textContent='';if(first)$
 function pagar(x){const d=x.t=='Gasto'&&D.d.find(d=>d[0]==x.deu);D.s+=x.t=='Ingreso'?x.m:-x.m;x.red=d?Math.min(d[1],x.m):0;if(d)d[1]-=x.red;x.e='Hecho'}
 function deshacer(x){D.s-=x.t=='Ingreso'?x.m:-x.m;const d=D.d.find(d=>d[0]==x.deu);if(d)d[1]+=x.red||0;if(x.o){x.f=x.o;delete x.o;x.e='Pendiente'}else D.m.splice(D.m.indexOf(x),1)}
 const orden=x=>x.t=='Gasto'?1:/nómina/i.test(x.d)?0:2;
+let todos=false,edit;
+function editar(x){edit=x;const c=D.p.map(p=>p[0]),u=D.d.map(d=>d[0]);if(!c.includes(x.c))c.push(x.c);if(x.deu&&!u.includes(x.deu))u.push(x.deu);
+opts('ec',c);opts('eu',u,'Sin deuda');$('ef').value=x.f;$('em').value=x.m;$('ed').value=x.d;$('et').value=x.t;$('ec').value=x.c;$('eu').value=x.deu||'';$('emsg').textContent='';$('dlg').showModal()}
+function revertir(x){D.s-=x.t=='Ingreso'?x.m:-x.m;const d=D.d.find(d=>d[0]==x.deu);if(d)d[1]+=x.red||0}
 function draw(){['p','h','pr','d','al','pl','rs'].forEach(i=>$(i).textContent='');opts('cat',D.p.map(p=>p[0]));opts('deu',D.d.map(d=>d[0]),'Sin deuda');
 const mes=hoy().slice(0,7),gast=c=>D.m.filter(x=>x.e=='Hecho'&&x.t=='Gasto'&&x.c==c&&x.f.startsWith(mes)).reduce((a,x)=>a+x.m,0);
 const ap=D.p.reduce((a,p)=>a+(p[2]?Math.max(0,p[1]-gast(p[0])):0),0);
 $('s').textContent=$$(D.s);$('res').textContent=`Apartado: ${$$(ap)} · Libre hoy: ${$$(D.s-ap)}`;
 const pend=D.m.filter(x=>x.e=='Pendiente').sort((a,b)=>a.f.localeCompare(b.f)||orden(a)-orden(b));
-pend.forEach(x=>{el('p',`${x.f.slice(5)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn(x.t=='Ingreso'?'Cobrado':'Pagado',()=>{x.o=x.f;x.f=hoy();pagar(x);save()}),btn('✕',()=>{if(confirm('¿Borrar este pendiente?')){D.m.splice(D.m.indexOf(x),1);save()}})])});
+pend.forEach(x=>{el('p',`${dm(x.f)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn(x.t=='Ingreso'?'Cobrado':'Pagado',()=>{x.o=x.f;x.f=hoy();pagar(x);save()}),btn('✎',()=>editar(x))],x.t=='Ingreso'?'in':'')});
 const bad=plan(pend,ap,mes);if(bad)el('al',`${bad[1]} te faltarían ${$$(-bad[0])}. Mira la pestaña Plan.`,[],'r');else el('al',D.m.length?'Con lo anotado, este mes te alcanza.':'Carga tus datos en la pestaña Resumen.');
 D.p.forEach(p=>{const g=gast(p[0]);if(p[1]&&g>p[1])el('al',`${p[0]}: te pasaste por ${$$(g-p[1])}.`,[],'r')});
 const c=D.d.filter(d=>d[1]>0).sort((a,b)=>b[2]-a[2])[0];if(c)el('al',`Deuda más cara: ${c[0]} (${c[2]}% anual). El dinero extra va ahí primero.`);
-D.m.filter(x=>x.e=='Hecho').slice(-5).reverse().forEach(x=>el('h',`${x.f.slice(5)} · ${x.d} · ${$$(x.m)}`,[btn('Deshacer',()=>{deshacer(x);save()})]));
+const hechos=D.m.filter(x=>x.e=='Hecho').reverse().sort((a,b)=>b.f.localeCompare(a.f));if(hechos.length)el('h','Movimientos',[],'h');
+hechos.slice(0,todos?1e4:5).forEach(x=>el('h',`${dm(x.f)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn('Deshacer',()=>{deshacer(x);save()}),btn('✎',()=>editar(x))],x.t=='Ingreso'?'in':''));
+if(hechos.length>5)el('h','',[btn(todos?'Ver menos':`Ver todos (${hechos.length})`,()=>{todos=!todos;draw()})]);
 GR.forEach(([g])=>{const l=D.p.filter(p=>grupo(p[0])==g);if(!l.length)return;el('pr',g,[`${$$(l.reduce((a,p)=>a+gast(p[0]),0))} de ${$$(l.reduce((a,p)=>a+p[1],0))}`],'h');
 l.forEach(p=>el('pr',`${p[0]} (gastado ${$$(gast(p[0]))})`,[inp(p[1],v=>p[1]=v),inp(p[2],v=>p[2]=v,'checkbox')]))});
 resumen(mes,gast);
@@ -61,6 +76,10 @@ Object.keys(m).sort().forEach(k=>{barra(`${k.slice(5)}/${k.slice(0,4)} ingresos`
 el('rs','Deudas',[],'h');const dx=Math.max(...D.d.map(d=>d[1]));D.d.forEach(d=>barra(d[0],d[1],dx))}
 const ver=v=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.t!=v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0)};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ver(b.dataset.v));ver('i');
+$('eg').onclick=()=>{const m=+$('em').value,f=$('ef').value;if(!(m>0)||!f){$('emsg').textContent='Pon una fecha y un monto mayor que cero.';return}
+const hecho=edit.e=='Hecho';if(hecho)revertir(edit);Object.assign(edit,{f,m,d:$('ed').value||$('ec').value,t:$('et').value,c:$('ec').value,deu:$('eu').value});if(hecho)pagar(edit);$('dlg').close();save()};
+$('eb').onclick=()=>{if(!confirm('¿Borrar este movimiento?'))return;if(edit.e=='Hecho')revertir(edit);D.m.splice(D.m.indexOf(edit),1);$('dlg').close();save()};
+$('ex2').onclick=()=>$('dlg').close();
 $('fec').value=hoy();
 $('add').onclick=()=>{const m=+$('mon').value;if(!(m>0)){$('msg').textContent='Escribe un monto.';return}
 const x={f:$('fec').value||hoy(),t:$('tipo').value,c:$('cat').value,d:$('des').value||$('cat').value,m,deu:$('deu').value,e:'Pendiente'};
