@@ -5,7 +5,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}body{font:16px system-ui,sans-serif;max-width:600px;margin:auto;padding:12px 12px 96px;background:var(--bg);color:var(--t)}
 section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}h2{font-size:17px;margin:0 0 8px}
 .f{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--l)}.f>span:last-child{display:flex;gap:6px;align-items:center;flex-shrink:0}
-input,select{font:inherit;padding:10px;min-width:0;border:1px solid var(--l);border-radius:10px;background:var(--card);color:var(--t)}input.n{width:100px}#ns{width:140px}
+input,select{font:inherit;padding:10px;min-width:0;border:1px solid var(--l);border-radius:10px;background:var(--card);color:var(--t)}input.n{width:122px}#ns{width:140px}
 button{font:inherit;font-weight:600;padding:9px 13px;border:0;border-radius:10px;background:var(--soft);color:var(--a)}#add,#eg,#da{background:var(--a);color:var(--card)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.r{color:var(--r)}.in{color:var(--a)}b{font-size:34px}
 section:first-of-type{background:linear-gradient(135deg,#0f5c49,#1f9478);color:#fff}section:first-of-type input{background:#fff;color:#16211e}section:first-of-type button{background:#fff;color:#0f5c49}
@@ -13,16 +13,17 @@ dialog{border:0;border-radius:16px;background:var(--card);color:var(--t);width:m
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:400;padding:8px 0;border-radius:0;background:none;color:var(--t)}nav button span{font-size:19px}
 nav .on{color:var(--a);font-weight:700;box-shadow:inset 0 3px var(--a)}.h{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:var(--a)}
-.bar{height:9px;background:var(--l);border-radius:5px}.bar i{display:block;height:9px;background:var(--a);border-radius:5px}input[type=file]{max-width:100%}input[type=checkbox]{width:22px;height:22px;accent-color:var(--a)}</style></head><body>
+.bar{height:9px;background:var(--l);border-radius:5px}.bar i{display:block;height:9px;background:var(--a);border-radius:5px}input[type=file]{max-width:100%}input[type=checkbox]{width:22px;height:22px;accent-color:var(--a)}#toast{position:fixed;left:12px;right:12px;bottom:82px;max-width:576px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--t);color:var(--bg);box-shadow:0 4px 14px #0005}</style></head><body>
 <section data-t="i"><small>Saldo (cuenta + efectivo)</small><br><b id="s"></b><div id="res"></div><p><input id="ns" class="n" type="number" placeholder="Saldo real"> <button id="fix">Corregir saldo</button></p></section>
 <section data-t="i"><h2>Alertas</h2><div id="al"></div></section><section data-t="p"><h2>Plan por fecha de cobro</h2><small>Comida y demás apartados del mes van repartidos por días.</small><div id="pl"></div></section><section data-t="p"><h2>Pendientes</h2><div id="p"></div></section>
 <section data-t="i"><h2>Anotar</h2><div class="g"><select id="tipo"><option>Gasto</option><option>Ingreso</option></select><select id="cat"></select>
 <input id="mon" type="number" inputmode="decimal" placeholder="Monto"><input id="fec" type="date"><input id="des" placeholder="Descripción"><select id="est"><option>Hecho</option><option>Pendiente</option></select><select id="deu"></select><button id="add">Guardar</button></div><small id="msg"></small><div id="h"></div></section>
 <section data-t="b"><h2>Presupuesto del mes (✓ = apartar)</h2><div id="pr"></div></section>
-<section data-t="d"><h2>Deudas</h2><div id="d"></div><div class="g"><input id="dn" placeholder="Nombre"><input id="ds" type="number" placeholder="Saldo"><input id="dt" type="number" placeholder="Tasa anual %"><button id="da">Agregar deuda</button></div></section>
-<section data-t="r"><div id="rs"></div></section><section data-t="r"><h2>Respaldo</h2><button id="ex">Descargar respaldo</button><p>Cargar datos o respaldo: <input id="im" type="file" accept=".json,application/json"></p></section>
+<section data-t="d"><h2>Fondo de emergencia</h2><div id="fo"></div><div class="g"><input id="fm" type="number" inputmode="decimal" placeholder="Monto" style="grid-column:1/-1"><button id="fa">Aportar</button><button id="fu">Usar</button></div><small>Aportar resta de tu saldo; usar lo devuelve.</small></section><section data-t="d"><h2>Progreso de deudas</h2><div id="d"></div><div class="g"><input id="dn" placeholder="Nombre"><input id="ds" type="number" placeholder="Saldo"><input id="dt" type="number" placeholder="Tasa anual %"><button id="da">Agregar deuda</button></div></section>
+<section data-t="p"><h2>Ya pagados o cobrados</h2><small>Si marcaste uno por error, deshazlo aquí.</small><div id="hp"></div></section><section data-t="r"><div id="rs"></div></section><section data-t="r"><h2>Respaldo</h2><button id="ex">Descargar respaldo</button><p>Cargar datos o respaldo: <input id="im" type="file" accept=".json,application/json"></p></section>
 <dialog id="dlg"><h2>Editar</h2><div class="g"><input id="ef" type="date"><input id="em" type="number" inputmode="decimal"><input id="ed" placeholder="Descripción"><select id="et"><option>Gasto</option><option>Ingreso</option></select><select id="ec"></select><select id="eu"></select></div><p id="emsg" class="r"></p><div class="acc"><button id="eb">Borrar</button><button id="ex2">Cancelar</button><button id="eg">Guardar</button></div></dialog>
-<nav><button data-v="i"><span>🏠</span>Inicio</button><button data-v="p"><span>🗓️</span>Plan</button><button data-v="b"><span>💰</span>Presupuesto</button><button data-v="d"><span>💳</span>Deudas</button><button data-v="r"><span>📊</span>Resumen</button></nav>
+<div id="toast" hidden></div>
+<nav><button data-v="i"><span>🏠</span>Inicio</button><button data-v="p"><span>🗓️</span>Plan</button><button data-v="b"><span>💰</span>Presupuesto</button><button data-v="d"><span>🎯</span>Metas</button><button data-v="r"><span>📊</span>Resumen</button></nav>
 <script>
 const K='misfin2',$=i=>document.getElementById(i);
 let D={s:0,p:['Renta','Internet casa','Plan celular','Cuotas de deudas','Comida','Transporte','Salud y cuidado','Antojos','Ocio','Fondo de emergencia','Otros'].map(c=>[c,0,['Comida','Transporte','Salud y cuidado'].includes(c)?1:0]),d:[],m:[]};
@@ -34,29 +35,42 @@ const btn=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.on
 const inp=(v,fn,type='number')=>{const i=document.createElement('input');i.type=type;if(type=='checkbox')i.checked=!!v;else{i.value=v;i.className='n'}i.onchange=()=>{fn(type=='checkbox'?+i.checked:+i.value||0);save()};return i};
 function el(p,txt,ex=[],cls){const r=document.createElement('div');r.className='f';const s=document.createElement('span');s.textContent=txt;if(cls)s.className=cls;const a=document.createElement('span');a.append(...ex);r.append(s,a);$(p).append(r)}
 function opts(id,list,first){const v=$(id).value;$(id).textContent='';if(first)$(id).add(new Option(first,''));list.forEach(x=>$(id).add(new Option(x)));if(list.includes(v))$(id).value=v}
-function pagar(x){const d=x.t=='Gasto'&&D.d.find(d=>d[0]==x.deu);D.s+=x.t=='Ingreso'?x.m:-x.m;x.red=d?Math.min(d[1],x.m):0;if(d)d[1]-=x.red;x.e='Hecho'}
-function deshacer(x){D.s-=x.t=='Ingreso'?x.m:-x.m;const d=D.d.find(d=>d[0]==x.deu);if(d)d[1]+=x.red||0;if(x.o){x.f=x.o;delete x.o;x.e='Pendiente'}else D.m.splice(D.m.indexOf(x),1)}
+function pagar(x){const d=x.t=='Gasto'&&D.d.find(d=>d[0]==x.deu);D.s+=x.t=='Ingreso'?x.m:-x.m;x.red=0;
+if(d){const k=y=>(y.o||y.f).slice(0,7),ya=D.m.some(y=>y!==x&&y.e=='Hecho'&&y.t=='Gasto'&&y.deu==x.deu&&k(y)==k(x));
+x.red=Math.max(0,Math.min(d[1],x.m-(ya?0:d[1]*d[2]/1200)));d[1]-=x.red}x.e='Hecho'}
+function deshacer(x){if(x.e!='Hecho'||!D.m.includes(x))return;D.s-=x.t=='Ingreso'?x.m:-x.m;const d=D.d.find(d=>d[0]==x.deu);if(d)d[1]+=x.red||0;if(x.o){x.f=x.o;delete x.o;x.e='Pendiente'}else D.m.splice(D.m.indexOf(x),1)}
 const orden=x=>x.t=='Gasto'?1:/nómina/i.test(x.d)?0:2;
 let todos=false,edit;
 function editar(x){edit=x;const c=D.p.map(p=>p[0]),u=D.d.map(d=>d[0]);if(!c.includes(x.c))c.push(x.c);if(x.deu&&!u.includes(x.deu))u.push(x.deu);
 opts('ec',c);opts('eu',u,'Sin deuda');$('ef').value=x.f;$('em').value=x.m;$('ed').value=x.d;$('et').value=x.t;$('ec').value=x.c;$('eu').value=x.deu||'';$('emsg').textContent='';$('dlg').showModal()}
 function revertir(x){D.s-=x.t=='Ingreso'?x.m:-x.m;const d=D.d.find(d=>d[0]==x.deu);if(d)d[1]+=x.red||0}
-function draw(){['p','h','pr','d','al','pl','rs'].forEach(i=>$(i).textContent='');opts('cat',D.p.map(p=>p[0]));opts('deu',D.d.map(d=>d[0]),'Sin deuda');
+function norm(){D.f=D.f||{meta:5000,base:0};D.d.forEach(d=>{if(!(d[3]>0))d[3]=d[1]+D.m.reduce((a,x)=>a+(x.e=='Hecho'&&x.t=='Gasto'&&x.deu==d[0]?x.red||0:0),0)})}
+const mov=()=>D.m.reduce((a,x)=>a+(x.e=='Hecho'&&/fondo/i.test(x.c)?(x.t=='Gasto'?x.m:-x.m):0),0);
+function aviso(x,texto){const t=$('toast');t.textContent=texto;t.append(btn('Deshacer',()=>{deshacer(x);t.hidden=true;save()}));t.hidden=false;clearTimeout(aviso.t);aviso.t=setTimeout(()=>t.hidden=true,10000)}
+function linea(p,q){const b=document.createElement('div'),i=document.createElement('i');b.className='bar';i.style.width=Math.max(0,Math.min(100,q*100))+'%';b.append(i);$(p).append(b)}
+function draw(){['p','h','pr','d','al','pl','rs','hp','fo'].forEach(i=>$(i).textContent='');norm();opts('cat',D.p.map(p=>p[0]));opts('deu',D.d.map(d=>d[0]),'Sin deuda');
 const mes=hoy().slice(0,7),gast=c=>D.m.filter(x=>x.e=='Hecho'&&x.t=='Gasto'&&x.c==c&&x.f.startsWith(mes)).reduce((a,x)=>a+x.m,0);
 const ap=D.p.reduce((a,p)=>a+(p[2]?Math.max(0,p[1]-gast(p[0])):0),0);
 $('s').textContent=$$(D.s);$('res').textContent=`Apartado: ${$$(ap)} · Libre hoy: ${$$(D.s-ap)}`;
 const pend=D.m.filter(x=>x.e=='Pendiente').sort((a,b)=>a.f.localeCompare(b.f)||orden(a)-orden(b));
-pend.forEach(x=>{el('p',`${dm(x.f)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn(x.t=='Ingreso'?'Cobrado':'Pagado',()=>{x.o=x.f;x.f=hoy();pagar(x);save()}),btn('✎',()=>editar(x))],x.t=='Ingreso'?'in':'')});
+pend.forEach(x=>{el('p',`${dm(x.f)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn(x.t=='Ingreso'?'Cobrado':'Pagado',()=>{x.o=x.f;x.f=hoy();pagar(x);save();aviso(x,(x.t=='Ingreso'?'Cobrado: ':'Pagado: ')+x.d)}),btn('✎',()=>editar(x))],x.t=='Ingreso'?'in':'')});
 const bad=plan(pend,ap,mes);if(bad)el('al',`${bad[1]} te faltarían ${$$(-bad[0])}. Mira la pestaña Plan.`,[],'r');else el('al',D.m.length?'Con lo anotado, este mes te alcanza.':'Carga tus datos en la pestaña Resumen.');
 D.p.forEach(p=>{const g=gast(p[0]);if(p[1]&&g>p[1])el('al',`${p[0]}: te pasaste por ${$$(g-p[1])}.`,[],'r')});
 const c=D.d.filter(d=>d[1]>0).sort((a,b)=>b[2]-a[2])[0];if(c)el('al',`Deuda más cara: ${c[0]} (${c[2]}% anual). El dinero extra va ahí primero.`);
 const hechos=D.m.filter(x=>x.e=='Hecho').reverse().sort((a,b)=>b.f.localeCompare(a.f));if(hechos.length)el('h','Movimientos',[],'h');
 hechos.slice(0,todos?1e4:5).forEach(x=>el('h',`${dm(x.f)} · ${x.d} · ${x.t=='Ingreso'?'+':'−'}${$$(x.m)}`,[btn('Deshacer',()=>{deshacer(x);save()}),btn('✎',()=>editar(x))],x.t=='Ingreso'?'in':''));
+hechos.filter(x=>x.o).slice(0,10).forEach(x=>el('hp',`${dm(x.f)} · ${x.d} · ${$$(x.m)}`,[btn('Deshacer',()=>{deshacer(x);save()})]));
+if(!$('hp').children.length)el('hp','Todavía no hay ninguno.');
 if(hechos.length>5)el('h','',[btn(todos?'Ver menos':`Ver todos (${hechos.length})`,()=>{todos=!todos;draw()})]);
 GR.forEach(([g])=>{const l=D.p.filter(p=>grupo(p[0])==g);if(!l.length)return;el('pr',g,[`${$$(l.reduce((a,p)=>a+gast(p[0]),0))} de ${$$(l.reduce((a,p)=>a+p[1],0))}`],'h');
 l.forEach(p=>el('pr',`${p[0]} (gastado ${$$(gast(p[0]))})`,[inp(p[1],v=>p[1]=v),inp(p[2],v=>p[2]=v,'checkbox')]))});
 resumen(mes,gast);
-D.d.forEach(d=>el('d',d[0],[inp(Math.round(d[1]*100)/100,v=>d[1]=v)]));el('d',`Total estimado: ${$$(D.d.reduce((a,d)=>a+d[1],0))}`)}
+let tp=0,ti=0;D.d.forEach(d=>{const pag=Math.max(0,d[3]-d[1]),q=d[3]>0?pag/d[3]:1;tp+=pag;ti+=d[3];
+el('d',d[0],[d[1]<=0?'✓ Saldada':(q*100).toFixed(1)+'% pagado'],'h');linea('d',q);
+el('d','Saldo actual',[inp(Math.round(d[1]*100)/100,v=>d[1]=v)]);el('d','Monto inicial',[inp(Math.round(d[3]*100)/100,v=>d[3]=v)]);el('d',`Pagado ${$$(pag)} · Falta ${$$(d[1])}`)});
+el('d',`Total: pagado ${$$(tp)} de ${$$(ti)}`,[],'h');el('d',`Falta ${$$(D.d.reduce((a,d)=>a+d[1],0))}`);
+const fa=D.f.base+mov(),fq=D.f.meta>0?fa/D.f.meta:0;el('fo',`Tienes ${$$(fa)} de ${$$(D.f.meta)}`,[Math.round(Math.max(0,fq)*100)+'%']);linea('fo',fq);
+el('fo','Meta',[inp(D.f.meta,v=>D.f.meta=v)]);el('fo','Tengo ahora',[inp(fa,v=>D.f.base=v-mov())])}
 const GR=[['Fijos',/renta|casa|celular/i],['Deudas',/deuda|cuota/i],['Necesarios',/comida|transporte|salud|servicio|educa/i],['Gustos',/antojo|ocio/i],['Reserva',/./]];
 function grupo(n){return GR.find(g=>g[1].test(n))[0]}
 const dm=f=>f.slice(8)+'/'+f.slice(5,7);
@@ -81,6 +95,10 @@ const hecho=edit.e=='Hecho';if(hecho)revertir(edit);Object.assign(edit,{f,m,d:$(
 $('eb').onclick=()=>{if(!confirm('¿Borrar este movimiento?'))return;if(edit.e=='Hecho')revertir(edit);D.m.splice(D.m.indexOf(edit),1);$('dlg').close();save()};
 $('ex2').onclick=()=>$('dlg').close();
 $('fec').value=hoy();
+const fondo=t=>{const m=+$('fm').value;if(!(m>0))return;if(t=='Ingreso'&&m>D.f.base+mov()){alert('No tienes tanto en el fondo.');return}
+if(t=='Gasto'&&m>D.s&&!confirm('Es más que tu saldo. ¿Seguir?'))return;
+const x={f:hoy(),t,c:'Fondo de emergencia',d:t=='Gasto'?'Aporte al fondo':'Retiro del fondo',m,deu:'',e:'Pendiente'};D.m.push(x);pagar(x);$('fm').value='';save();aviso(x,x.d)};
+$('fa').onclick=()=>fondo('Gasto');$('fu').onclick=()=>fondo('Ingreso');
 $('add').onclick=()=>{const m=+$('mon').value;if(!(m>0)){$('msg').textContent='Escribe un monto.';return}
 const x={f:$('fec').value||hoy(),t:$('tipo').value,c:$('cat').value,d:$('des').value||$('cat').value,m,deu:$('deu').value,e:'Pendiente'};
 D.m.push(x);if($('est').value=='Hecho')pagar(x);$('mon').value=$('des').value=$('deu').value='';$('msg').textContent='Guardado.';save()};
